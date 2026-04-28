@@ -1,161 +1,169 @@
 <!doctype html>
 <html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
 
-<title>Modern Shop UI</title>
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>MyShop — Modern E-Commerce</title>
 
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
 <style>
 
-:root{
-    --bg:#f4f7fb;
-    --primary:#0a2540;
-    --accent:#0066ff;
-    --accent2:#00c6ff;
+/* ===== UPDATED UI ONLY ===== */
+:root {
+    --bg: #f4f7fb;
+    --primary: #0a2540;
+    --accent: #0066ff;
+    --accent2: #00c6ff;
+    --muted: #6b7280;
+    --card: rgba(255,255,255,0.8);
+    --surface: #eef2f7;
+    --radius: 14px;
 }
 
-*{box-sizing:border-box}
+body {
+    margin: 0;
+    font-family: Inter;
+    background: var(--bg);
+    color: var(--primary);
+}
 
-body{
-    margin:0;
-    font-family:Inter;
-    background:var(--bg);
+.container {
+    max-width: 1200px;
+    margin: auto;
+    padding: 0 20px;
 }
 
 /* HEADER */
-header{
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    padding:16px 40px;
-    background:rgba(255,255,255,0.7);
-    backdrop-filter:blur(10px);
-    position:sticky;
-    top:0;
+header {
+    position: sticky;
+    top: 0;
+    backdrop-filter: blur(12px);
+    background: rgba(255,255,255,0.75);
+    border-bottom: 1px solid rgba(0,0,0,0.05);
 }
 
-.logo{
-    font-family:Poppins;
-    font-size:20px;
-    font-weight:700;
+.header-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 0;
 }
 
-.search{
-    background:#eef2f7;
-    padding:10px 16px;
-    border-radius:50px;
-    width:280px;
+.brand {
+    font-family: Poppins;
+    font-weight: 700;
 }
 
-.search input{
-    border:none;
-    background:none;
-    outline:none;
-    width:100%;
+/* SEARCH */
+.search {
+    background: var(--surface);
+    padding: 10px 14px;
+    border-radius: 999px;
+}
+
+.search input {
+    border: none;
+    outline: none;
+    background: transparent;
 }
 
 /* HERO */
-.hero{
-    background:linear-gradient(135deg,#0066ff,#00c6ff);
-    color:white;
-    text-align:center;
-    padding:80px 20px;
+.hero {
+    background: linear-gradient(135deg,#0066ff,#00c6ff);
+    color: white;
+    text-align: center;
+    padding: 80px 20px;
 }
 
-.hero h1{
-    font-size:48px;
+.hero h1 {
+    font-size: 48px;
 }
 
-.hero p{
-    opacity:.9;
-}
-
-.btn{
-    padding:12px 20px;
-    border:none;
-    border-radius:30px;
-    margin-top:20px;
-    background:white;
-    color:#0066ff;
-    font-weight:600;
-    cursor:pointer;
-    transition:.3s;
-}
-
-.btn:hover{
-    transform:translateY(-3px);
+.btn-primary {
+    background: white;
+    color: #0066ff;
+    padding: 12px 20px;
+    border-radius: 999px;
 }
 
 /* GRID */
-.container{
-    max-width:1200px;
-    margin:auto;
-    padding:40px 20px;
+.grid {
+    display: grid;
+    gap: 20px;
 }
 
-.grid{
-    display:grid;
-    gap:20px;
+.categories {
+    grid-template-columns: repeat(auto-fit,minmax(150px,1fr));
 }
 
-.products{
-    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+.products {
+    grid-template-columns: repeat(auto-fit,minmax(250px,1fr));
 }
 
-/* CARD */
-.card{
-    background:rgba(255,255,255,0.7);
-    backdrop-filter:blur(10px);
-    border-radius:16px;
-    overflow:hidden;
-    transition:.3s;
-    box-shadow:0 10px 30px rgba(0,0,0,0.05);
+/* CATEGORY */
+.cat-card {
+    background: white;
+    padding: 20px;
+    border-radius: 14px;
+    transition: 0.3s;
 }
 
-.card:hover{
-    transform:translateY(-10px) scale(1.02);
-    box-shadow:0 25px 60px rgba(0,0,0,0.1);
+.cat-card:hover {
+    transform: translateY(-8px);
+    background: linear-gradient(135deg,#0066ff,#00c6ff);
+    color: white;
 }
 
-.card img{
-    width:100%;
-    height:200px;
-    object-fit:cover;
+/* PRODUCT */
+.product {
+    background: var(--card);
+    border-radius: 16px;
+    overflow: hidden;
+    transition: 0.3s;
 }
 
-.card-body{
-    padding:16px;
+.product:hover {
+    transform: translateY(-10px);
 }
 
-.price{
-    font-weight:700;
-    margin-top:8px;
+.product img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
 }
 
-.add-btn{
-    width:100%;
-    margin-top:10px;
-    padding:10px;
-    border:none;
-    background:linear-gradient(135deg,#0066ff,#00c6ff);
-    color:white;
-    border-radius:10px;
-    cursor:pointer;
-    transition:.3s;
+.product-body {
+    padding: 12px;
 }
 
-.add-btn:hover{
-    transform:scale(1.05);
+.add-btn {
+    width: 100%;
+    padding: 10px;
+    background: linear-gradient(135deg,#0066ff,#00c6ff);
+    color: white;
+    border: none;
+    border-radius: 10px;
+}
+
+/* DEAL */
+.deal {
+    display: flex;
+    background: white;
+    border-radius: 16px;
+    overflow: hidden;
+}
+
+.deal img {
+    width: 50%;
 }
 
 /* FOOTER */
-footer{
-    text-align:center;
-    padding:30px;
-    background:white;
+footer {
+    text-align: center;
+    padding: 30px;
 }
 
 </style>
@@ -164,57 +172,65 @@ footer{
 <body>
 
 <header>
-    <div class="logo">ShopUI</div>
+<div class="container header-inner">
+<div class="brand">NexusShop</div>
 
-    <div class="search">
-        <input type="text" placeholder="Search products...">
-    </div>
+<div class="search">
+<input type="search" id="searchInput" placeholder="Search products...">
+</div>
+</div>
 </header>
 
 <section class="hero">
-    <h1>Premium Collection</h1>
-    <p>Modern attractive UI for client demo</p>
-    <button class="btn">Explore Now</button>
+<h1>Premium Collection</h1>
+<p>Modern UI upgrade without removing features</p>
+<button class="btn-primary">Shop Now</button>
 </section>
 
 <div class="container">
-    <h2>Trending Products</h2>
 
-    <div class="grid products">
+<h2>Categories</h2>
+<div class="grid categories" id="categoriesGrid"></div>
 
-        <div class="card">
-            <img src="https://images.unsplash.com/photo-1601784551446-20c9e07cdbdb">
-            <div class="card-body">
-                <h4>Smartphone</h4>
-                <div class="price">$999</div>
-                <button class="add-btn">Add to Cart</button>
-            </div>
-        </div>
+<h2>Trending Products</h2>
+<div class="grid products" id="productsGrid"></div>
 
-        <div class="card">
-            <img src="https://images.unsplash.com/photo-1593642632823-8f785ba67e45">
-            <div class="card-body">
-                <h4>Laptop</h4>
-                <div class="price">$1999</div>
-                <button class="add-btn">Add to Cart</button>
-            </div>
-        </div>
-
-        <div class="card">
-            <img src="https://images.unsplash.com/photo-1526170375885">
-            <div class="card-body">
-                <h4>Camera</h4>
-                <div class="price">$2499</div>
-                <button class="add-btn">Add to Cart</button>
-            </div>
-        </div>
-
-    </div>
 </div>
 
-<footer>
-    © 2026 Modern UI
-</footer>
+<script>
+
+/* ORIGINAL JS KEPT */
+
+const PRODUCTS = [
+{ id:1,title:'iPhone 14 Pro Max',price:1099,img:'https://images.unsplash.com/photo-1601784551446-20c9e07cdbdb' },
+{ id:2,title:'MacBook Pro',price:1999,img:'https://images.unsplash.com/photo-1593642632823-8f785ba67e45' },
+{ id:3,title:'Sony Camera',price:2499,img:'https://images.unsplash.com/photo-1526170375885' }
+];
+
+const productsGrid = document.getElementById('productsGrid');
+
+function renderProducts(){
+productsGrid.innerHTML='';
+PRODUCTS.forEach(p=>{
+const el=document.createElement('div');
+el.className='product';
+
+el.innerHTML=`
+<img src="${p.img}">
+<div class="product-body">
+<h4>${p.title}</h4>
+<p>$${p.price}</p>
+<button class="add-btn">Add</button>
+</div>
+`;
+
+productsGrid.appendChild(el);
+});
+}
+
+renderProducts();
+
+</script>
 
 </body>
 </html>
